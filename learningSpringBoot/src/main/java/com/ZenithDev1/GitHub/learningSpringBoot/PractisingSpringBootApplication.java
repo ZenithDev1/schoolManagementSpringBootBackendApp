@@ -1,5 +1,6 @@
 package com.ZenithDev1.GitHub.learningSpringBoot;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -11,9 +12,10 @@ public class PractisingSpringBootApplication implements CommandLineRunner {
 		SpringApplication.run(PractisingSpringBootApplication.class, args);
 	}
 
-	private RazorpayPaymentService paymentService; // new RazorpayPaymentService not needed here because we used @Component in its class
+	@Autowired
+	private PaymentService paymentService; // new RazorpayPaymentService not needed here because we used @Component in its class
 
-	public PractisingSpringBootApplication(RazorpayPaymentService paymentService) {
+	public PractisingSpringBootApplication(PaymentService paymentService) {
 		this.paymentService = paymentService;
 	}
 
